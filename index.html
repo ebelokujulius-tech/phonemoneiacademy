@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Phone Money Academy — Sell Anything on WhatsApp & TikTok</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+
+<!-- META PIXEL -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1501307445070567');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1501307445070567&ev=PageView&noscript=1"/></noscript>
+
+<style>
+/* ── RESET & BASE ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:#1A1A2E;
+  background:#0F0A1E;
+  overflow-x:hidden;
+  width:100%;
+  max-width:100vw;
+}
+img{max-width:100%;height:auto;display:block;}
+
+/* ── VARIABLES ── */
+:root{
+  --purple:#6B21A8;--purple-dk:#3B0764;--purple-md:#9333EA;--purple-lt:#F3E8FF;
+  --gold:#F59E0B;--gold-lt:#FEF3C7;--green:#16A34A;
+  --dark:#0F0A1E;--grey:#6B7280;--light:#F9FAFB;
+}
+
+/* ── CONTAINER ── */
+.container{
+  width:100%;
+  max-width:1060px;
+  margin:0 auto;
+  padding:0 16px;
+}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero{
+  background:linear-gradient(135deg,#1E0A3C 0%,#3B0764 50%,#1E1B4B 100%);
+  width:100%;
+  padding:60px 16px 70px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);
+  border-radius:99px;padding:6px 16px;margin-bottom:24px;
+  font-size:13px;font-weight:500;color:#FCD34D;
+}
+.dot{width:7px;height:7px;background:#F59E0B;border-radius:50%;flex-shrink:0;}
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(28px,7vw,58px);
+  font-weight:800;color:#fff;
+  line-height:1.12;
+  margin-bottom:16px;
+  word-break:break-word;
+}
+.hero-title span{
+  background:linear-gradient(90deg,#F59E0B,#FBBF24);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(14px,4vw,18px);
+  color:#C4B5FD;
+  max-width:580px;
+  margin:0 auto 32px;
+  line-height:1.65;
+}
+.hero-price-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:28px;
+}
+.hero-price{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,8vw,48px);
+  font-weight:800;color:#F59E0B;
+  white-space:nowrap;
+}
+.price-meta{display:flex;flex-direction:column;gap:4px;align-items:flex-start;}
+.price-old{font-size:15px;color:#9CA3AF;text-decoration:line-through;}
+.price-save{font-size:12px;background:#16A34A;color:#fff;padding:3px 10px;border-radius:99px;font-weight:500;}
+.cta-btn{
+  display:inline-block;
+  background:linear-gradient(135deg,#F59E0B,#D97706);
+  color:#1A1A00;
+  font-family:'Syne',sans-serif;
+  font-size:clamp(15px,4vw,17px);
+  font-weight:700;
+  padding:16px 32px;
+  border-radius:14px;border:none;cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 8px 28px rgba(245,158,11,.35);
+  transition:transform .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(245,158,11,.45);}
+.hero-note{font-size:12px;color:#9CA3AF;margin-top:12px;}
+
+/* TICKER */
+.ticker-row{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:40px;
+  max-width:480px;
+  margin-left:auto;margin-right:auto;
+}
+@media(min-width:600px){.ticker-row{grid-template-columns:repeat(4,1fr);max-width:100%;}}
+.tick{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:12px 8px;text-align:center;
+}
+.tick-num{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(14px,4vw,20px);
+  font-weight:800;color:#4ADE80;
+  word-break:break-word;
+}
+.tick-label{font-size:11px;color:#9CA3AF;margin-top:3px;line-height:1.3;}
+
+/* ══════════════════════════════
+   PROOF SECTION
+══════════════════════════════ */
+.proof-section{background:#0F0A1E;padding:70px 16px;}
+.proof-section .sec-title{color:#fff;}
+.sec-label{
+  display:inline-block;font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--purple-md);background:var(--purple-lt);
+  padding:4px 14px;border-radius:99px;margin-bottom:14px;
+}
+.sec-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(24px,5vw,40px);
+  font-weight:800;line-height:1.15;
+  margin-bottom:14px;
+  word-break:break-word;
+}
+.sec-sub{font-size:clamp(14px,3.5vw,16px);color:var(--grey);line-height:1.65;max-width:580px;}
+
+.proof-intro{
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);
+  border-radius:14px;padding:18px 20px;margin-bottom:32px;
+  font-size:clamp(13px,3.5vw,15px);color:#FDE68A;line-height:1.65;text-align:center;
+}
+.proof-intro strong{color:#F59E0B;display:block;font-size:clamp(16px,4vw,20px);margin-bottom:6px;}
+
+.proof-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:24px;
+}
+@media(min-width:700px){.proof-grid{grid-template-columns:repeat(3,1fr);}}
+.proof-card{
+  border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);
+}
+.proof-card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  object-position:top;
+  display:block;
+}
+@media(min-width:600px){.proof-card img{height:200px;}}
+.proof-card-label{
+  padding:8px 10px;font-size:11px;font-weight:500;
+  background:rgba(0,0,0,.5);color:#C4B5FD;line-height:1.4;
+}
+.proof-highlight{
+  background:linear-gradient(135deg,rgba(22,163,74,.15),rgba(22,163,74,.05));
+  border:1px solid rgba(74,222,128,.3);border-radius:14px;
+  padding:22px 20px;margin-top:20px;text-align:center;
+}
+.proof-highlight .big-num{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(32px,8vw,48px);
+  font-weight:800;color:#4ADE80;
+  word-break:break-word;
+}
+.proof-highlight .big-label{font-size:clamp(13px,3.5vw,15px);color:#86EFAC;margin-top:4px;}
+.proof-highlight .big-sub{font-size:12px;color:#6B7280;margin-top:6px;line-height:1.5;}
+
+/* ══════════════════════════════
+   PAIN
+══════════════════════════════ */
+.pain{background:var(--light);padding:70px 16px;}
+.pain-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;margin-top:36px;
+}
+@media(min-width:540px){.pain-grid{grid-template-columns:repeat(2,1fr);}}
+.pain-card{
+  background:#fff;border:1px solid #E5E7EB;
+  border-radius:16px;padding:20px;
+}
+.pain-card .icon{font-size:24px;margin-bottom:10px;}
+.pain-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;color:#111;}
+.pain-card p{font-size:13px;color:var(--grey);line-height:1.6;}
+.truth-box{
+  background:linear-gradient(135deg,#F3E8FF,#EDE9FE);
+  border-radius:16px;padding:22px 20px;margin-top:24px;
+}
+.truth-box h3{font-family:'Syne',sans-serif;font-size:clamp(15px,4vw,17px);font-weight:700;color:#3B0764;margin-bottom:8px;}
+.truth-box p{font-size:clamp(13px,3.5vw,15px);color:#6B21A8;line-height:1.7;}
+
+/* ══════════════════════════════
+   MODULES
+══════════════════════════════ */
+.modules{background:#fff;padding:70px 16px;}
+.mod-list{display:flex;flex-direction:column;gap:12px;margin-top:36px;}
+.mod-card{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--light);border:1px solid #E5E7EB;
+  border-radius:16px;padding:18px;
+}
+.mod-num{
+  width:46px;height:46px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--purple),var(--purple-md));
+  color:#fff;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.mod-body h3{font-family:'Syne',sans-serif;font-size:clamp(14px,4vw,16px);font-weight:700;color:#111;margin-bottom:4px;}
+.mod-body p{font-size:13px;color:var(--grey);line-height:1.55;margin-bottom:8px;}
+.pills{display:flex;flex-wrap:wrap;gap:5px;}
+.pill{font-size:11px;background:var(--purple-lt);color:var(--purple);padding:3px 9px;border-radius:99px;font-weight:500;}
+
+/* ══════════════════════════════
+   BONUSES
+══════════════════════════════ */
+.bonuses{background:var(--gold-lt);padding:70px 16px;}
+.bonus-grid{
+  display:grid;grid-template-columns:1fr;gap:12px;margin-top:32px;
+}
+@media(min-width:540px){.bonus-grid{grid-template-columns:repeat(2,1fr);}}
+.bonus-card{
+  background:#fff;border:2px solid var(--gold);
+  border-radius:16px;padding:20px;position:relative;
+}
+.bonus-tag{
+  position:absolute;top:12px;right:12px;
+  font-size:10px;font-weight:700;letter-spacing:.07em;
+  background:var(--gold);color:#fff;padding:2px 8px;border-radius:99px;
+}
+.bonus-card .bi{font-size:26px;margin-bottom:10px;}
+.bonus-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#111;margin-bottom:6px;}
+.bonus-card p{font-size:13px;color:var(--grey);line-height:1.6;margin-bottom:8px;}
+.bonus-val{font-size:13px;color:var(--green);font-weight:600;}
+
+/* ══════════════════════════════
+   PRICING
+══════════════════════════════ */
+.pricing{background:#fff;padding:70px 16px;}
+.price-card{
+  max-width:460px;margin:36px auto 0;
+  background:linear-gradient(135deg,#1E0A3C,#3B0764);
+  border-radius:22px;padding:32px 24px;text-align:center;
+  box-shadow:0 20px 56px rgba(107,33,168,.3);
+}
+.price-card .ey{font-size:11px;color:#A78BFA;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px;}
+.price-card .ttl{font-family:'Syne',sans-serif;font-size:clamp(17px,4.5vw,22px);font-weight:800;color:#fff;margin-bottom:16px;line-height:1.3;}
+.price-card .amt{font-family:'Syne',sans-serif;font-size:clamp(44px,10vw,58px);font-weight:800;color:#F59E0B;line-height:1;}
+.price-card .was{font-size:15px;color:#6B7280;text-decoration:line-through;margin:6px 0 16px;}
+.inc{list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px;margin:14px 0;}
+.inc li{font-size:clamp(12px,3.5vw,14px);color:#E9D5FF;display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+.inc .ck{color:#4ADE80;font-size:14px;flex-shrink:0;margin-top:1px;}
+.buy-btn{
+  display:block;width:100%;margin-top:18px;
+  background:linear-gradient(135deg,#F59E0B,#D97706);
+  color:#1A1A00;font-family:'Syne',sans-serif;
+  font-size:clamp(15px,4vw,17px);font-weight:700;
+  padding:16px;border-radius:12px;border:none;cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 8px 20px rgba(245,158,11,.3);
+  transition:transform .2s;
+}
+.buy-btn:hover{transform:translateY(-2px);}
+.price-note{font-size:12px;color:#6B7280;margin-top:10px;line-height:1.5;}
+
+/* ══════════════════════════════
+   FAQ
+══════════════════════════════ */
+.faq{background:var(--light);padding:70px 16px;}
+.faq-list{max-width:680px;margin:36px auto 0;display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:#fff;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:16px 18px;font-size:clamp(13px,3.5vw,15px);font-weight:600;color:#111;
+  font-family:'DM Sans',sans-serif;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;line-height:1.4;
+}
+.faq-icon{font-size:20px;color:var(--purple);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease,padding .35s ease;
+  font-size:clamp(12px,3.5vw,14px);color:var(--grey);line-height:1.7;padding:0 18px;
+}
+.faq-item.open .faq-a{max-height:300px;padding:0 18px 16px;}
+
+/* ══════════════════════════════
+   FINAL CTA
+══════════════════════════════ */
+.final-cta{
+  background:linear-gradient(135deg,#1E0A3C,#3B0764);
+  padding:70px 16px;text-align:center;
+}
+.final-cta h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(24px,6vw,40px);
+  font-weight:800;color:#fff;
+  line-height:1.2;margin-bottom:14px;
+  word-break:break-word;
+}
+.final-cta p{
+  font-size:clamp(14px,4vw,17px);color:#C4B5FD;
+  margin-bottom:30px;max-width:500px;
+  margin-left:auto;margin-right:auto;line-height:1.65;
+}
+
+footer{
+  background:var(--dark);padding:32px 16px;
+  text-align:center;font-size:13px;color:#4B5563;
+}
+
+/* ══════════════════════════════
+   REVEAL ANIMATION
+══════════════════════════════ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* CENTER HELPERS */
+.text-center{text-align:center;}
+.mt-24{margin-top:24px;}
+.mt-32{margin-top:32px;}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> Over 300 Nigerians already making sales</div>
+    <h1 class="hero-title">Sell Anything on<br/><span>WhatsApp & TikTok</span><br/>Using Just Your Phone</h1>
+    <p class="hero-sub">The complete step-by-step blueprint regular Nigerians are using to make consistent income from their phones — zero followers, zero experience needed.</p>
+    <div class="hero-price-row">
+      <div class="hero-price">₦5,500</div>
+      <div class="price-meta">
+        <div class="price-old">₦16,000 original price</div>
+        <div class="price-save">⏰ 24-HR DISCOUNT</div>
+      </div>
+    </div>
+    <a href="https://selar.com/d941110d87" class="cta-btn"
+       onclick="fbq('track','InitiateCheckout',{value:5500,currency:'NGN',content_name:'Phone Money Academy'});">
+      Get Instant Access — ₦5,500 →
+    </a>
+    <p class="hero-note">📱 Instant access · Lifetime download · Works on any phone</p>
+    <div class="ticker-row">
+      <div class="tick"><div class="tick-num">₦21M+</div><div class="tick-label">Total course sales</div></div>
+      <div class="tick"><div class="tick-num">300+</div><div class="tick-label">Students enrolled</div></div>
+      <div class="tick"><div class="tick-num">5 Modules</div><div class="tick-label">18 video lessons</div></div>
+      <div class="tick"><div class="tick-num">₦5,500</div><div class="tick-label">One-time price</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROOF ══ -->
+<section class="proof-section">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="sec-label" style="color:#F59E0B;background:rgba(245,158,11,.15);">Real results. Real money.</span>
+      <h2 class="sec-title" style="color:#fff;">This is not theory.<br/>These are my actual earnings.</h2>
+      <p class="sec-sub" style="color:#A78BFA;margin:0 auto 24px;">Before you spend ₦5,500 — here's proof this works.</p>
+    </div>
+    <div class="proof-intro reveal">
+      <strong>₦21,326,907 in my Selar wallet.</strong>
+      One withdrawal of ₦21,000,000 hit my bank on 22/05/2026 alone. This is what selling digital courses with the right system looks like — and I'm going to show you how to build yours.
+    </div>
+    <div class="proof-grid reveal">
+      <div class="proof-card">
+        <img src="proof1.jpeg" alt="FirstBank balance 17 million naira"/>
+        <div class="proof-card-label">🏧 FirstBank — ₦17,012,372</div>
+      </div>
+      <div class="proof-card">
+        <img src="proof2.jpeg" alt="Selar payout notifications"/>
+        <div class="proof-card-label">📲 Multiple Selar payouts</div>
+      </div>
+      <div class="proof-card">
+        <img src="proof3.jpeg" alt="Selar dollar and naira payouts"/>
+        <div class="proof-card-label">💵 Dollar & naira payouts</div>
+      </div>
+      <div class="proof-card">
+        <img src="proof4.jpeg" alt="Bank credit 21 million naira from Selar"/>
+        <div class="proof-card-label">🏦 Bank credit ₦21,000,000</div>
+      </div>
+      <div class="proof-card">
+        <img src="proof5.jpeg" alt="Selar wallet 21 million naira"/>
+        <div class="proof-card-label">💰 Selar wallet ₦21,326,907</div>
+      </div>
+      <div class="proof-card">
+        <img src="proof6.jpeg" alt="OWealth savings balance"/>
+        <div class="proof-card-label">📈 OWealth ₦2,110,736</div>
+      </div>
+    </div>
+    <div class="proof-highlight reveal">
+      <div class="big-num">₦21,000,000+</div>
+      <div class="big-label">Withdrawn from Selar to bank in one transaction</div>
+      <div class="big-sub">22nd May 2026 · Selar Technology Limited → personal bank account</div>
+    </div>
+    <div class="text-center mt-32 reveal">
+      <a href="https://selar.com/d941110d87" class="cta-btn"
+         onclick="fbq('track','InitiateCheckout',{value:5500,currency:'NGN',content_name:'Phone Money Academy'});">
+        I Want This — Get Me In For ₦5,500 →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN ══ -->
+<section class="pain">
+  <div class="container">
+    <div class="reveal">
+      <span class="sec-label">Does this sound familiar?</span>
+      <h2 class="sec-title">You have something to sell.<br/>But nobody is buying.</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="icon">😔</div>
+        <h3>Posting every day with zero sales</h3>
+        <p>You put up your WhatsApp status and TikTok videos — and nothing converts to naira.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="icon">💸</div>
+        <h3>Boosting posts and wasting money</h3>
+        <p>You've paid for Facebook boosts and got nothing back. Feels like throwing naira away.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="icon">😤</div>
+        <h3>Watching others announce "sold out!"</h3>
+        <p>People with similar products are making it work. What do they know that you don't?</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="icon">📵</div>
+        <h3>DMs go cold before you close</h3>
+        <p>Someone asks your price, you reply, then silence. You don't know how to push them to pay.</p>
+      </div>
+    </div>
+    <div class="truth-box reveal mt-24">
+      <h3>Here's the truth nobody tells you:</h3>
+      <p>They're not luckier than you. They just have a system. And that system is exactly what Phone Money Academy gives you — for ₦5,500.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MODULES ══ -->
+<section class="modules">
+  <div class="container">
+    <div class="reveal">
+      <span class="sec-label">What's inside</span>
+      <h2 class="sec-title">5 Modules. 18 Lessons.<br/>One complete system.</h2>
+      <p class="sec-sub">Short, practical, action-focused. No fluff — just exact steps that work in Nigeria right now.</p>
+    </div>
+    <div class="mod-list">
+      <div class="mod-card reveal">
+        <div class="mod-num">1</div>
+        <div class="mod-body">
+          <h3>Money Mindset & Market Setup</h3>
+          <p>Why most online sellers fail — and how to position so buyers find YOU.</p>
+          <div class="pills"><span class="pill">Why sellers fail</span><span class="pill">Winning product</span><span class="pill">Know your buyer</span></div>
+        </div>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">2</div>
+        <div class="mod-body">
+          <h3>WhatsApp Business Mastery</h3>
+          <p>Turn WhatsApp into a 24/7 sales machine with the right setup and DM scripts.</p>
+          <div class="pills"><span class="pill">Brand setup</span><span class="pill">Status strategy</span><span class="pill">DM scripts</span></div>
+        </div>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">3</div>
+        <div class="mod-body">
+          <h3>Phone Photography & Content</h3>
+          <p>Scroll-stopping photos and captions that convert — no ring light needed.</p>
+          <div class="pills"><span class="pill">Phone photography</span><span class="pill">Free editing apps</span><span class="pill">Caption formula</span></div>
+        </div>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">4</div>
+        <div class="mod-body">
+          <h3>TikTok Selling System</h3>
+          <p>3 video formats that sell in Nigeria and reach thousands — with 0 followers.</p>
+          <div class="pills"><span class="pill">Algorithm secrets</span><span class="pill">3 video formats</span><span class="pill">Film in 10 mins</span></div>
+        </div>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-num">5</div>
+        <div class="mod-body">
+          <h3>Facebook Ads on a Naira Budget</h3>
+          <p>Run profitable ads for as low as ₦1,500/day — targeting buyers, not just scrollers.</p>
+          <div class="pills"><span class="pill">First ad setup</span><span class="pill">Targeting buyers</span><span class="pill">Reading results</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BONUSES ══ -->
+<section class="bonuses">
+  <div class="container">
+    <div class="reveal">
+      <span class="sec-label" style="color:#92400E;background:#FDE68A;">Free bonuses included</span>
+      <h2 class="sec-title">₦5,000 in free bonuses<br/>included with your order.</h2>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <span class="bonus-tag">BONUS</span>
+        <div class="bi">📅</div>
+        <h3>30-Day Content Calendar</h3>
+        <p>Exactly what to post every day for a month. Just fill in your product and post.</p>
+        <div class="bonus-val">Value: ₦3,000 — FREE</div>
+      </div>
+      <div class="bonus-card reveal">
+        <span class="bonus-tag">BONUS</span>
+        <div class="bi">💬</div>
+        <h3>10 WhatsApp DM Closing Scripts</h3>
+        <p>Word-for-word messages that move buyers from "how much?" to paying you.</p>
+        <div class="bonus-val">Value: ₦2,000 — FREE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="sec-label">Get access today</span>
+      <h2 class="sec-title">One price.<br/>Everything included.</h2>
+    </div>
+    <div class="price-card reveal">
+      <div class="ey">Phone Money Academy</div>
+      <div class="ttl">Complete Course + All Bonuses</div>
+      <div class="amt">₦5,500</div>
+      <div class="was"><s>₦16,000</s> → Today: ₦5,500</div>
+      <ul class="inc">
+        <li><span class="ck">✅</span>Module 1 — Money Mindset & Market Setup</li>
+        <li><span class="ck">✅</span>Module 2 — WhatsApp Business Mastery</li>
+        <li><span class="ck">✅</span>Module 3 — Phone Photography & Content</li>
+        <li><span class="ck">✅</span>Module 4 — TikTok Selling System</li>
+        <li><span class="ck">✅</span>Module 5 — Facebook Ads on a Budget</li>
+        <li><span class="ck">🎁</span>Bonus: 30-Day Content Calendar (₦3,000)</li>
+        <li><span class="ck">🎁</span>Bonus: 10 WhatsApp DM Scripts (₦2,000)</li>
+        <li><span class="ck">📥</span>Instant download after payment</li>
+      </ul>
+      <a href="https://selar.com/d941110d87" class="buy-btn"
+         onclick="fbq('track','InitiateCheckout',{value:5500,currency:'NGN',content_name:'Phone Money Academy'});">
+        Pay ₦5,500 — Get Instant Access →
+      </a>
+      <p class="price-note">🔒 Secure payment via Selar · Instant access · Any phone</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="sec-label">Questions?</span>
+      <h2 class="sec-title">We've heard them all.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">I don't have a big following — will this work? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes. Built for people starting from zero. Module 4 shows you how to reach thousands of buyers on TikTok even with 0 followers today.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">What if I'm not tech-savvy? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Every lesson is broken down simply. If you can post a WhatsApp status, you can follow this course completely.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">Will this work for my product? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Whether you sell food, fashion, beauty, handmade items, or services — this system works for any product with buyers in Nigeria.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I access after payment? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Immediately after payment on Selar you get instant access to all videos, bonuses, and ebook from any device.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">How quickly can I start making sales? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Students who take action start seeing sales within 1–2 weeks. Some make their first sale before finishing the course.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ══ -->
+<section class="final-cta">
+  <div class="container reveal">
+    <h2>Your next customer is already scrolling.<br/>Will they find you?</h2>
+    <p>Get the complete Phone Money Academy for just ₦5,500 and start making consistent sales this week.</p>
+    <a href="https://selar.com/d941110d87" class="cta-btn"
+       onclick="fbq('track','InitiateCheckout',{value:5500,currency:'NGN',content_name:'Phone Money Academy'});">
+      Get Instant Access — ₦5,500 →
+    </a>
+    <p style="font-size:12px;color:#7C3AED;margin-top:14px;">Instant download · Works on any phone · Lifetime access</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Phone Money Academy · All rights reserved</p>
+  <p style="margin-top:6px;">Questions? Contact us on WhatsApp</p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// FAQ toggle
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+// ViewContent pixel event
+let fired=false;
+window.addEventListener('scroll',function(){
+  if(!fired&&window.scrollY>300){
+    fbq('track','ViewContent',{value:5500,currency:'NGN',content_name:'Phone Money Academy'});
+    fired=true;
+  }
+});
+</script>
+</body>
+</html>
